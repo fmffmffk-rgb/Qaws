@@ -1,0 +1,78 @@
+/* أزرار التطبيقات الجديدة */
+.task-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.app-btn {
+    padding: 8px 15px;
+    border-radius: 8px;
+    border: none;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s;
+    flex: 1;
+}
+
+.facebook-app {
+    background: #1877F2;
+    color: white;
+}
+
+.facebook-app:hover {
+    background: #166FE5;
+}
+
+.whatsapp-app {
+    background: #25D366;
+    color: white;
+}
+
+.whatsapp-app:hover {
+    background: #1DA851;
+}
+
+.tiktok-app {
+    background: #000000;
+    color: white;
+}
+
+.tiktok-app:hover {
+    background: #333333;
+}
+
+.web-fallback {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ddd;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.web-fallback:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* تحسينات للمهام */
+.task-info h3 {
+    margin-bottom: 8px;
+}
+
+.task-info p {
+    margin-bottom: 12px;
+}
+
+/* تحسينات للهواتف */
+@media (max-width: 600px) {
+    .task-buttons {
+        flex-direction: column;
+    }
+    
+    .app-btn {
+        padding: 10px;
+    }
+}
