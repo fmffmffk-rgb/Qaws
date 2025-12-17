@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هدية رأس السنة 60G</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- المرحلة 1: إدخال الرقم -->
+        <div id="step1" class="step active">
+            <div class="gift-icon">
+                <i class="fas fa-gift"></i>
+            </div>
+            <h1>🎉 هدية رأس السنة! 🎉</h1>
+            <p class="subtitle">احصل على 60G مجاناً للاحتفال بالسنة الجديدة</p>
+            
+            <div class="phone-input">
+                <div class="country-select">
+                    <select id="countryCode">
+                        <option value="+213">🇩🇿 +213 (الجزائر)</option>
+                        <option value="+966">🇸🇦 +966 (السعودية)</option>
+                        <option value="+971">🇦🇪 +971 (الإمارات)</option>
+                        <option value="+20">🇪🇬 +20 (مصر)</option>
+                        <option value="+212">🇲🇦 +212 (المغرب)</option>
+                        <option value="+216">🇹🇳 +216 (تونس)</option>
+                        <option value="+965">🇰🇼 +965 (الكويت)</option>
+                        <option value="+974">🇶🇦 +974 (قطر)</option>
+                        <option value="+968">🇴🇲 +968 (عمان)</option>
+                        <option value="+973">🇧🇭 +973 (البحرين)</option>
+                    </select>
+                </div>
+                <input type="tel" id="phoneNumber" placeholder="ادخل رقم هاتفك">
+            </div>
+            
+            <p class="note">سنرسل لك رمز التأكيد على هذا الرقم</p>
+            
+            <button id="sendPhoneBtn" class="btn-primary">
+                <span>إرسال ومتابعة</span>
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            
+            <div class="footer-note">
+                <i class="fas fa-lock"></i>
+                <span>نحن نحترم خصوصيتك. لن نشارك بياناتك مع طرف ثالث.</span>
+            </div>
+        </div>
+        
+        <!-- المرحلة 2: مهام المشاركة -->
+        <div id="step2" class="step">
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            
+            <h1><i class="fas fa-tasks"></i> خطوات الحصول على الهدية</h1>
+            <p class="subtitle">أكمل المهام التالية لتفعيل هديتك المجانية</p>
+            
+            <div class="tasks-container">
+                <div class="task" data-task="facebook">
+                    <div class="task-icon">
+                        <i class="fab fa-facebook"></i>
+                    </div>
+                    <div class="task-info">
+                        <h3>شارك على فيسبوك</h3>
+                        <p>شارك الرابط مع 5 أصدقاء على فيسبوك</p>
+                        <div class="task-buttons">
+                            <button class="app-btn facebook-app" onclick="shareOnFacebookApp()">
+                                <i class="fab fa-facebook"></i> فتح التطبيق
+                            </button>
+                            <button class="app-btn web-fallback" onclick="shareOnFacebookWeb()">
+                                <i class="fas fa-globe"></i> الموقع
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="task" data-task="whatsapp">
+                    <div class="task-icon whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="task-info">
+                        <h3>شارك على واتساب</h3>
+                        <p>شارك الرابط مع 5 أصدقاء على واتساب</p>
+                        <div class="task-buttons">
+                            <button class="app-btn whatsapp-app" onclick="shareOnWhatsAppApp()">
+                                <i class="fab fa-whatsapp"></i> فتح التطبيق
+                            </button>
+                            <button class="app-btn web-fallback" onclick="shareOnWhatsAppWeb()">
+                                <i class="fas fa-globe"></i> الموقع
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="task" data-task="tiktok">
+                    <div class="task-icon tiktok">
+                        <i class="fab fa-tiktok"></i>
+                    </div>
+                    <div class="task-info">
+                        <h3>تابعنا على تيك توك</h3>
+                        <p>تابع حساب notybite على تيك توك</p>
+                        <div class="task-buttons">
+                            <button class="app-btn tiktok-app" onclick="openTikTokApp()">
+                                <i class="fab fa-tiktok"></i> فتح التطبيق
+                            </button>
+                            <button class="app-btn web-fallback" onclick="openTikTokWeb()">
+                                <i class="fas fa-globe"></i> الموقع
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tasks-completed">
+                <p>بعد إكمال المهام، اضغط على زر التحقق</p>
+                <button id="verifyBtn" class="btn-primary" disabled>
+                    <i class="fas fa-check-circle"></i>
+                    <span>تحقق من إتمام المهام</span>
+                </button>
+            </div>
+            
+            <div class="footer-note">
+                <i class="fas fa-gift"></i>
+                <span>الهدية سترسل خلال 24 ساعة بعد التحقق</span>
+            </div>
+        </div>
+        
+        <!-- المرحلة 3: رسالة النجاح -->
+        <div id="step3" class="step">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h1>🎊 تهانينا! 🎊</h1>
+            <p class="subtitle">لقد أكملت جميع المتطلبات بنجاح</p>
+            
+            <div class="message-box">
+                <h2><i class="fas fa-gift"></i> هديتك مؤكدة!</h2>
+                <p>سيتم إرسال هدية الـ 60G إلى رقم هاتفك خلال <strong>24 ساعة</strong>.</p>
+                <p>شكراً لمشاركتك ومتابعتك. سنة جديدة سعيدة!</p>
+                
+                <div class="timer">
+                    <i class="fas fa-clock"></i>
+                    <span>سيتم الإرسال تلقائياً بعد: <span id="countdown">24:00:00</span></span>
+                </div>
+            </div>
+            
+            <button id="homeBtn" class="btn-secondary">
+                <i class="fas fa-home"></i>
+                <span>العودة للرئيسية</span>
+            </button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
